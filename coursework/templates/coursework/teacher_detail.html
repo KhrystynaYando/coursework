@@ -1,0 +1,76 @@
+
+{% extends "coursework/base.html" %}
+
+{% block title %}{{ teacher }}{% endblock %}
+
+{% block content %}
+
+<div class="card">
+    <h1>{{ teacher }}</h1>
+
+    <p>
+        {{ teacher.position }}{% if teacher.position %}, {% endif %}{{ teacher.department }}.
+    </p>
+
+    <p>
+        Вільних місць: <strong>{{ free_places }} з {{ teacher.max_students }}</strong>.
+    </p>
+
+    <p>
+        <a href="{% url 'teachers_list' %}">← До списку викладачів</a>
+    </p>
+
+    {% if is_student and not has_approved %}
+        <br>
+        <a class="btn" href="{% url 'propose_topic' teacher.id %}">
+            Запропонувати власну тему
+        </a>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h2>Теми викладача</h2>
+
+    <table>
+        <tr>
+            <th>Тема</th>
+            <th>Опис</th>
+            {% if is_student %}
+                <th>Заявка</th>
+            {% endif %}
+        </tr>
+
+        {% for topic in topics %}
+        <tr>
+            <td>{{ topic.title }}</td>
+            <td>{{ topic.description }}</td>
+
+            {% if is_student %}
+            <td>
+                {% if topic.my_status %}
+                    Заявку подано: {{ topic.my_status }}
+
+                {% elif has_approved %}
+                    У вас уже є підтверджена тема
+
+                {% else %}
+                    <form method="post" action="{% url 'apply' topic.id %}">
+                        {% csrf_token %}
+                        <button type="submit">Подати заявку</button>
+                    </form>
+                {% endif %}
+            </td>
+            {% endif %}
+        </tr>
+
+        {% empty %}
+        <tr>
+            <td colspan="{% if is_student %}3{% else %}2{% endif %}">
+                У цього викладача поки немає тем.
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+{% endblock %}

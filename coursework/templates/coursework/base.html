@@ -1,0 +1,65 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Система розподілу курсових робіт{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'coursework/style.css' %}">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-content">
+
+            <a href="{% url 'topic_list' %}" class="logo">
+                COURSEWORK
+            </a>
+
+            {% if user.is_authenticated %}
+                <nav class="navigation">
+
+                    <a href="{% url 'topic_list' %}">
+                        Теми курсових
+                    </a>
+
+                    {% if is_student %}
+                        <a href="{% url 'my_applications' %}">
+                            Мої заявки
+                        </a>
+                    {% endif %}
+
+                    {% if is_teacher %}
+                        <a href="{% url 'teacher_applications' %}">
+                            Викладачу
+                        </a>
+                    {% endif %}
+
+                    {% if is_dean %}
+                        <a href="{% url 'dean_overview' %}">
+                            Кафедра
+                        </a>
+                    {% endif %}
+
+                </nav>
+
+                <div class="user-info">
+                    {{ user.username }}
+                </div>
+            {% endif %}
+
+        </div>
+    </header>
+
+    <main class="main-content">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <p>Система розподілу тем курсових робіт</p>
+        <p>Львівський національний університет імені Івана Франка</p>
+    </footer>
+
+</body>
+</html>

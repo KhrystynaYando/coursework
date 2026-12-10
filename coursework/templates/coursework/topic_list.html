@@ -1,0 +1,87 @@
+
+{% extends "coursework/base.html" %}
+
+{% block title %}Теми курсових робіт{% endblock %}
+
+{% block content %}
+
+<div class="card">
+    <h1>Теми курсових робіт</h1>
+
+    <p>
+        Ви увійшли як
+        <strong>{{ user.get_full_name|default:user.username }}</strong>
+    </p>
+
+    {% if is_student %}
+        <p>
+            <a class="btn" href="{% url 'my_applications' %}">Мої заявки</a>
+            <a class="btn" href="{% url 'teachers_list' %}">Викладачі та їхні теми</a>
+        </p>
+    {% endif %}
+
+    {% if is_teacher %}
+        <p>
+            <a class="btn" href="{% url 'teacher_applications' %}">Заявки на мої теми</a>
+            <a class="btn" href="{% url 'teacher_topics' %}">Мої теми</a>
+        </p>
+    {% endif %}
+
+    {% if is_dean %}
+        <p>
+            <a class="btn" href="{% url 'dean_overview' %}">Огляд для кафедри</a>
+        </p>
+    {% endif %}
+
+    <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn">Вийти</button>
+    </form>
+</div>
+
+<div class="card">
+    <h2>Доступні теми</h2>
+
+    <table>
+        <tr>
+            <th>Тема</th>
+            <th>Викладач</th>
+            <th>Кафедра</th>
+            {% if is_student %}
+                <th>Заявка</th>
+            {% endif %}
+        </tr>
+
+        {% for topic in topics %}
+        <tr>
+            <td>{{ topic.title }}</td>
+            <td>{{ topic.teacher }}</td>
+            <td>{{ topic.teacher.department }}</td>
+
+            {% if is_student %}
+            <td>
+                {% if topic.my_status %}
+                    Заявку подано: {{ topic.my_status }}
+                {% elif has_approved %}
+                    У вас вже є підтверджена тема.
+                {% else %}
+                    <form method="post" action="{% url 'apply' topic.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn">Подати заявку</button>
+                    </form>
+                {% endif %}
+            </td>
+            {% endif %}
+        </tr>
+
+        {% empty %}
+        <tr>
+            <td colspan="{% if is_student %}4{% else %}3{% endif %}">
+                Поки що тем немає.
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+{% endblock %}

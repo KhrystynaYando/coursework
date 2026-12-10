@@ -1,0 +1,115 @@
+
+{% extends "coursework/base.html" %}
+
+{% block title %}Викладачі й студенти{% endblock %}
+
+{% block content %}
+
+<div class="card">
+    <h1>Викладачі й студенти</h1>
+
+    <p>
+        <a href="{% url 'dean_overview' %}">← До огляду кафедри</a>
+    </p>
+
+    <br>
+
+    <a class="btn" href="{% url 'add_teacher' %}">+ Додати викладача</a>
+    <a class="btn" href="{% url 'add_student' %}">+ Додати студента</a>
+</div>
+
+{% if messages %}
+<div class="card">
+    {% for message in messages %}
+        <p>{{ message }}</p>
+    {% endfor %}
+</div>
+{% endif %}
+
+<div class="card">
+    <h2>Викладачі</h2>
+
+    <table>
+        <tr>
+            <th>Викладач</th>
+            <th>Логін</th>
+            <th>Кафедра</th>
+            <th>Посада</th>
+            <th>Ліміт</th>
+            <th>Дії</th>
+        </tr>
+
+        {% for t in teachers %}
+        <tr>
+            <td>{{ t }}</td>
+            <td>{{ t.user.username }}</td>
+            <td>{{ t.department }}</td>
+            <td>{{ t.position }}</td>
+            <td>{{ t.max_students }}</td>
+            <td>
+                <a href="{% url 'edit_teacher' t.id %}">Редагувати</a>
+
+                <form method="post" action="{% url 'reset_password' t.user.id %}" style="display:inline"
+                      onsubmit="return confirm('Видати новий пароль?');">
+                    {% csrf_token %}
+                    <button type="submit">Новий пароль</button>
+                </form>
+
+                <form method="post" action="{% url 'delete_teacher' t.id %}" style="display:inline"
+                      onsubmit="return confirm('Видалити викладача разом із його темами та заявками?');">
+                    {% csrf_token %}
+                    <button type="submit">Видалити</button>
+                </form>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6">Викладачів немає.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+<div class="card">
+    <h2>Студенти</h2>
+
+    <table>
+        <tr>
+            <th>Студент</th>
+            <th>Логін</th>
+            <th>Група</th>
+            <th>Курс</th>
+            <th>Дії</th>
+        </tr>
+
+        {% for s in students %}
+        <tr>
+            <td>{{ s }}</td>
+            <td>{{ s.user.username }}</td>
+            <td>{{ s.group }}</td>
+            <td>{{ s.course }}</td>
+            <td>
+                <a href="{% url 'edit_student' s.id %}">Редагувати</a>
+
+                <form method="post" action="{% url 'reset_password' s.user.id %}" style="display:inline"
+                      onsubmit="return confirm('Видати новий пароль?');">
+                    {% csrf_token %}
+                    <button type="submit">Новий пароль</button>
+                </form>
+
+                <form method="post" action="{% url 'delete_student' s.id %}" style="display:inline"
+                      onsubmit="return confirm('Видалити студента разом із його заявками?');">
+                    {% csrf_token %}
+                    <button type="submit">Видалити</button>
+                </form>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">Студентів немає.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+{% endblock %}

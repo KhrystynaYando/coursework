@@ -1,0 +1,21 @@
+
+{% extends "coursework/base.html" %}
+
+{% block title %}Вхід у систему{% endblock %}
+
+{% block content %}
+
+<div class="card" style="max-width: 450px; margin: 50px auto;">
+    <h1>Вхід у систему</h1>
+
+    <p>Введіть свої дані для входу.</p>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit" class="btn">Увійти</button>
+    </form>
+</div>
+
+{% endblock %}

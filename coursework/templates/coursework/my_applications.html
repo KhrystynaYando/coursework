@@ -1,0 +1,84 @@
+
+{% extends "coursework/base.html" %}
+
+{% block title %}Мої заявки{% endblock %}
+
+{% block content %}
+
+<div class="card">
+    <h1>Мої заявки</h1>
+    <a href="{% url 'topic_list' %}">← До списку тем</a>
+</div>
+
+{% if not student %}
+
+<div class="card">
+    <p>Цей розділ доступний лише студентам.</p>
+</div>
+
+{% else %}
+
+<div class="card">
+    <h2>Ваші пріоритети</h2>
+    <p>
+        Номер заявки — це ваш пріоритет: перша заявка є першим вибором.
+        Заявку зі статусом «Розглядається» можна пересунути або скасувати.
+    </p>
+</div>
+
+<div class="card">
+    <h2>Список заявок</h2>
+
+    <table>
+        <tr>
+            <th>Пріоритет</th>
+            <th>Тема</th>
+            <th>Викладач</th>
+            <th>Статус</th>
+            <th>Дії</th>
+        </tr>
+
+        {% for app in applications %}
+        <tr>
+            <td>{{ app.priority }}</td>
+            <td>{{ app.topic.title }}</td>
+            <td>{{ app.topic.teacher }}</td>
+            <td>{{ app.get_status_display }}</td>
+            <td>
+                {% if app.status == "pending" %}
+
+                    {% if app.topic.proposed_by_id == student.id %}
+                        <a href="{% url 'edit_proposal' app.topic.id %}">Редагувати тему</a>
+                    {% endif %}
+
+                    <form method="post" action="{% url 'move_application' app.id 'up' %}" style="display:inline">
+                        {% csrf_token %}
+                        <button type="submit">▲</button>
+                    </form>
+
+                    <form method="post" action="{% url 'move_application' app.id 'down' %}" style="display:inline">
+                        {% csrf_token %}
+                        <button type="submit">▼</button>
+                    </form>
+
+                    <form method="post" action="{% url 'cancel_application' app.id %}" style="display:inline"
+                          onsubmit="return confirm('Скасувати цю заявку?');">
+                        {% csrf_token %}
+                        <button type="submit">Скасувати</button>
+                    </form>
+
+                {% endif %}
+            </td>
+        </tr>
+
+        {% empty %}
+        <tr>
+            <td colspan="5">Заявок поки немає.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+{% endif %}
+
+{% endblock %}

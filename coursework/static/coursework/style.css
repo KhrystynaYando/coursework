@@ -1,0 +1,206 @@
+
+/* Основні налаштування */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #f4f6fb;
+    color: #263248;
+    line-height: 1.6;
+}
+
+/* Верхня панель */
+.site-header {
+    background: #172b4d;
+    color: white;
+    padding: 18px 5%;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.header-content {
+    max-width: 1250px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.logo {
+    color: white;
+    font-size: 21px;
+    font-weight: 800;
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+.navigation {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.navigation a {
+    color: #dce5f5;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.navigation a:hover {
+    color: white;
+}
+
+.user-info {
+    background: #29436c;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+/* Основна частина */
+.main-content {
+    max-width: 1250px;
+    margin: 40px auto;
+    padding: 0 25px;
+    min-height: 65vh;
+}
+
+/* Заголовки */
+h1 {
+    font-size: 30px;
+    color: #172b4d;
+    margin-bottom: 25px;
+}
+
+h2 {
+    font-size: 21px;
+    color: #263b5c;
+    margin: 30px 0 15px;
+}
+
+/* Картки */
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(35, 55, 90, 0.06);
+    margin-bottom: 25px;
+}
+
+/* Таблиці */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 20px 0;
+    box-shadow: 0 3px 15px rgba(35, 55, 90, 0.05);
+}
+
+th {
+    background: #e9eff8;
+    color: #263b5c;
+    text-align: left;
+    padding: 15px;
+    font-weight: 650;
+}
+
+td {
+    padding: 14px 15px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+tr:hover td {
+    background: #f7f9fd;
+}
+
+/* Кнопки */
+button,
+.btn {
+    display: inline-block;
+    background: #315b9a;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 17px;
+    font-size: 14px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+button:hover,
+.btn:hover {
+    background: #234575;
+}
+
+a {
+    color: #315b9a;
+}
+
+button[type="submit"] {
+    margin: 3px;
+}
+
+/* Поля введення */
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid #d8dfeb;
+    border-radius: 8px;
+    font: inherit;
+    margin: 6px 0 15px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #527bb8;
+    box-shadow: 0 0 0 3px rgba(82, 123, 184, 0.12);
+}
+
+/* Нижня частина */
+.site-footer {
+    background: #172b4d;
+    color: #cbd5e5;
+    text-align: center;
+    padding: 25px;
+    font-size: 13px;
+    margin-top: 40px;
+}
+
+/* Адаптація для телефонів */
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+    }
+
+    .navigation {
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .main-content {
+        padding: 0 15px;
+        margin-top: 25px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}

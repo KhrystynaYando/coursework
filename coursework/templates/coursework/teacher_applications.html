@@ -1,0 +1,104 @@
+
+{% extends "coursework/base.html" %}
+
+{% block title %}Заявки на мої теми{% endblock %}
+
+{% block content %}
+
+{% if not teacher %}
+
+<div class="card">
+    <h1>Доступ обмежено</h1>
+    <p>Цей розділ доступний лише викладачам.</p>
+    <a class="btn" href="{% url 'topic_list' %}">Повернутися до тем</a>
+</div>
+
+{% else %}
+
+<div class="card">
+    <h1>Заявки на мої теми</h1>
+
+    <p>
+        <a href="{% url 'teacher_topics' %}">Мої теми</a> |
+        <a href="{% url 'topic_list' %}">Усі теми</a>
+    </p>
+
+    <br>
+
+    <a class="btn" href="{% url 'export_teacher_xlsx' %}">Завантажити Excel</a>
+    <a class="btn" href="{% url 'export_teacher_docx' %}">Завантажити Word</a>
+
+    <p style="margin-top: 20px;">
+        Ви увійшли як {{ user.username }} ({{ user.get_full_name }})
+    </p>
+
+    <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn">Вийти</button>
+    </form>
+</div>
+
+<div class="card">
+    <h2>Навчальне навантаження</h2>
+    <p>
+        Підтверджено студентів:
+        <strong>{{ approved_count }} з {{ teacher.max_students }}</strong>
+    </p>
+</div>
+
+<div class="card">
+    <h2>Список заявок</h2>
+
+    <table>
+        <tr>
+            <th>Студент</th>
+            <th>Група</th>
+            <th>Тема</th>
+            <th>Пріоритет</th>
+            <th>Статус</th>
+            <th>Дія</th>
+        </tr>
+
+        {% for app in applications %}
+        <tr>
+            <td>{{ app.student }}</td>
+            <td>{{ app.student.group }}</td>
+            <td>
+                {{ app.topic.title }}
+
+                {% if app.topic.proposed_by_id %}
+                    <br>
+                    <small>(пропозиція студента)</small>
+                {% endif %}
+
+                <br>
+                <a href="{% url 'topic_edit' app.topic.id %}?next=applications">
+                    Редагувати тему
+                </a>
+            </td>
+            <td>{{ app.priority }}</td>
+            <td>{{ app.get_status_display }}</td>
+            <td>
+                <form method="post" action="{% url 'set_status' app.id 'approved' %}" style="display:inline">
+                    {% csrf_token %}
+                    <button type="submit" class="btn">Підтвердити</button>
+                </form>
+
+                <form method="post" action="{% url 'set_status' app.id 'rejected' %}" style="display:inline">
+                    {% csrf_token %}
+                    <button type="submit" class="btn">Відхилити</button>
+                </form>
+            </td>
+        </tr>
+
+        {% empty %}
+        <tr>
+            <td colspan="6">Заявок поки немає.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+{% endif %}
+
+{% endblock %}

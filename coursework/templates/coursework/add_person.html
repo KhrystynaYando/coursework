@@ -1,0 +1,47 @@
+
+{% extends "coursework/base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+
+<div class="card">
+    <h1>{{ title }}</h1>
+
+    <p>
+        <a href="{% url 'dean_overview' %}">← До огляду для кафедри</a>
+    </p>
+</div>
+
+{% if created %}
+<div class="card">
+    <h2>Користувача успішно створено!</h2>
+    <p>Збережіть пароль: він відображається лише зараз.</p>
+
+    <table>
+        <tr>
+            <th>Логін</th>
+            <th>Ім'я</th>
+            <th>Пароль</th>
+        </tr>
+        <tr>
+            <td>{{ created.username }}</td>
+            <td>{{ created.name }}</td>
+            <td>{{ created.password }}</td>
+        </tr>
+    </table>
+</div>
+{% endif %}
+
+<div class="card">
+    <h2>Дані користувача</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit">Додати користувача</button>
+    </form>
+</div>
+
+{% endblock %}

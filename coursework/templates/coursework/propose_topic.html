@@ -1,0 +1,36 @@
+
+{% extends "coursework/base.html" %}
+
+{% block title %}Запропонувати тему{% endblock %}
+
+{% block content %}
+
+<div class="card">
+    <h1>Запропонувати свою тему</h1>
+
+    <p>Викладач: <strong>{{ teacher }}</strong></p>
+
+    <p>
+        Тема з'явиться лише у вас, а цей викладач отримає заявку
+        й вирішить, чи підтвердити її.
+    </p>
+</div>
+
+<div class="card">
+    <h2>Інформація про тему</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit">Подати заявку</button>
+    </form>
+</div>
+
+<p>
+    <a href="{% url 'teacher_detail' teacher.id %}">
+        ← Назад до тем викладача
+    </a>
+</p>
+
+{% endblock %}

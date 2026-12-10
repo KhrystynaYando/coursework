@@ -1,0 +1,51 @@
+
+{% extends "coursework/base.html" %}
+
+{% block title %}Викладачі{% endblock %}
+
+{% block content %}
+
+<div class="card">
+    <h1>Викладачі та їхні теми</h1>
+
+    <p>
+        <a href="{% url 'topic_list' %}">← До списку всіх тем</a>
+    </p>
+</div>
+
+<div class="card">
+    <h2>Список викладачів</h2>
+
+    <table>
+        <tr>
+            <th>Викладач</th>
+            <th>Посада</th>
+            <th>Кафедра</th>
+            <th>Тем</th>
+            <th>Вільних місць</th>
+            <th>Дії</th>
+        </tr>
+
+        {% for t in teachers %}
+        <tr>
+            <td>{{ t }}</td>
+            <td>{{ t.position }}</td>
+            <td>{{ t.department }}</td>
+            <td>{{ t.topic_count }}</td>
+            <td>{{ t.free_places }} з {{ t.max_students }}</td>
+            <td>
+                <a class="btn" href="{% url 'teacher_detail' t.id %}">
+                    Переглянути теми
+                </a>
+            </td>
+        </tr>
+
+        {% empty %}
+        <tr>
+            <td colspan="6">Викладачів немає.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+{% endblock %}

@@ -1,0 +1,75 @@
+
+{% extends "coursework/base.html" %}
+
+{% block title %}Огляд для кафедри{% endblock %}
+
+{% block content %}
+
+<h1>Панель керування кафедрою</h1>
+
+<div class="card">
+    <h2>Експорт звітів</h2>
+    <p>Завантаження інформації про розподіл курсових робіт.</p>
+    <br>
+    <a class="btn" href="{% url 'export_xlsx' %}">Завантажити Excel</a>
+    <a class="btn" href="{% url 'export_docx' %}">Завантажити Word</a>
+</div>
+
+<div class="card">
+    <h2>Керування користувачами</h2>
+    <p>
+        <a class="btn" href="{% url 'add_teacher' %}">Додати викладача</a>
+        <a class="btn" href="{% url 'add_student' %}">Додати студента</a>
+        <a class="btn" href="{% url 'people_list' %}">Викладачі й студенти</a>
+    </p>
+</div>
+
+<div class="card">
+    <h2>Навантаження викладачів</h2>
+
+    <table>
+        <tr>
+            <th>Викладач</th>
+            <th>Кафедра</th>
+            <th>Підтверджено</th>
+            <th>Ліміт</th>
+        </tr>
+
+        {% for t in teachers %}
+        <tr>
+            <td>{{ t }}</td>
+            <td>{{ t.department }}</td>
+            <td>{{ t.approved }}</td>
+            <td>{{ t.max_students }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">Викладачів немає.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+<div class="card">
+    <h2>Студенти без підтвердженої теми</h2>
+
+    <table>
+        <tr>
+            <th>Студент</th>
+            <th>Група</th>
+        </tr>
+
+        {% for s in students_without_topic %}
+        <tr>
+            <td>{{ s }}</td>
+            <td>{{ s.group }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="2">Усі студенти мають підтверджену тему.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+{% endblock %}

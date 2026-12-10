@@ -1,0 +1,29 @@
+
+{% extends "coursework/base.html" %}
+
+{% block title %}Тема{% endblock %}
+
+{% block content %}
+
+<div class="card">
+    <h1>
+        {% if topic %}
+            Редагувати тему
+        {% else %}
+            Нова тема
+        {% endif %}
+    </h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit" class="btn">Зберегти</button>
+    </form>
+
+    <p>
+        <a href="{% url 'teacher_topics' %}">← Назад до моїх тем</a>
+    </p>
+</div>
+
+{% endblock %}

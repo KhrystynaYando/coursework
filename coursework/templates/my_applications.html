@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Мої заявки</title>
+</head>
+<body>
+  <h1>Мої заявки</h1>
+  <p><a href="{% url 'topic_list' %}">До списку тем</a></p>
+
+  {% if not student %}
+    <p>Цей розділ доступний лише студентам.</p>
+  {% else %}
+    <table border="1" cellpadding="6">
+      <tr>
+        <th>Пріоритет</th>
+        <th>Тема</th>
+        <th>Викладач</th>
+        <th>Статус</th>
+      </tr>
+      {% for app in applications %}
+      <tr>
+        <td>{{ app.priority }}</td>
+        <td>{{ app.topic.title }}</td>
+        <td>{{ app.topic.teacher }}</td>
+        <td>{{ app.get_status_display }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="4">Заявок поки немає.</td></tr>
+      {% endfor %}
+    </table>
+  {% endif %}
+</body>
+</html>

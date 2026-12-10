@@ -1,0 +1,82 @@
+
+{% extends "coursework/base.html" %}
+
+{% block title %}Мої теми{% endblock %}
+
+{% block content %}
+
+<div class="card">
+    <h1>Мої теми</h1>
+
+    <p>
+        <a href="{% url 'teacher_applications' %}">Заявки на мої теми</a> |
+        <a href="{% url 'topic_list' %}">Усі теми</a>
+    </p>
+</div>
+
+{% if not teacher %}
+
+<div class="card">
+    <p>Цей розділ доступний лише викладачам.</p>
+</div>
+
+{% else %}
+
+<div class="card">
+    <h2>Керування темами</h2>
+
+    <a class="btn" href="{% url 'topic_new' %}">+ Додати тему</a>
+</div>
+
+<div class="card">
+    <h2>Список тем</h2>
+
+    <table>
+        <tr>
+            <th>Тема</th>
+            <th>Автор</th>
+            <th>Опис</th>
+            <th>Заявок</th>
+            <th>Дії</th>
+        </tr>
+
+        {% for t in topics %}
+        <tr>
+            <td>{{ t.title }}</td>
+
+            <td>
+                {% if t.proposed_by %}
+                    Студент: {{ t.proposed_by }}
+                {% else %}
+                    Викладач
+                {% endif %}
+            </td>
+
+            <td>{{ t.description }}</td>
+            <td>{{ t.app_count }}</td>
+
+            <td>
+                <a href="{% url 'topic_edit' t.id %}">Редагувати</a>
+
+                {% if t.app_count == 0 %}
+                <form method="post" action="{% url 'topic_delete' t.id %}"
+                      style="display:inline"
+                      onsubmit="return confirm('Видалити цю тему?');">
+                    {% csrf_token %}
+                    <button type="submit">Видалити</button>
+                </form>
+                {% endif %}
+            </td>
+        </tr>
+
+        {% empty %}
+        <tr>
+            <td colspan="5">Тем поки немає.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,29 @@
+
+{% extends "coursework/base.html" %}
+
+{% block title %}Редагувати тему{% endblock %}
+
+{% block content %}
+
+<div class="card">
+    <h1>Редагувати свою тему</h1>
+
+    <p><strong>Викладач:</strong> {{ topic.teacher }}</p>
+</div>
+
+<div class="card">
+    <h2>Дані теми</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit">Зберегти зміни</button>
+    </form>
+</div>
+
+<p>
+    <a href="{% url 'my_applications' %}">← Назад до моїх заявок</a>
+</p>
+
+{% endblock %}
